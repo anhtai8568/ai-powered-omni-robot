@@ -78,14 +78,6 @@ class Wheel {
     motor_.set(duty_);
   }
 
-  void stop() {
-    goal_ = 0;
-    target_ = 0;
-    integral_ = 0;
-    duty_ = 0;
-    motor_.set(0);
-  }
-
   float goal() const { return goal_; }
   float target() const { return target_; }
   bool stalled() const { return stalled_; }

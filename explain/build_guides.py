@@ -4,7 +4,6 @@ Run from the repo root:  python explain/build_guides.py   (needs python-docx)
 Figures are taken from reports/figures/, so rerun after reports/make_figures.py.
 """
 import re
-import sys
 from pathlib import Path
 
 from docx import Document
@@ -101,11 +100,6 @@ class Builder:
         for it in items:
             add_rich(self.d.add_paragraph(style="List Bullet"), it)
 
-    def steps(self, items):
-        for it in items:
-            add_rich(self.d.add_paragraph(style="List Number"), it)
-        # restart numbering for the next list: python-docx shares one list, so
-        # prefix numbers manually instead
     def nsteps(self, items):
         for i, it in enumerate(items, 1):
             par = self.d.add_paragraph()

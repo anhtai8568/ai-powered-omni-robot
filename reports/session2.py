@@ -118,7 +118,7 @@ def main():
     A = stats["A"].get("latency", {}).get("values", [])
     for lang, (yl, n0, n1, n2, xl, tl, sl) in T.items():
         fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.5), gridspec_kw={"width_ratios": [1.7, 1]})
-        pos, data, labs = [], [], []
+        pos, data = [], []
         for i, k in enumerate(SESS):
             for j, n in enumerate("012"):
                 if infer_all[k][n]:

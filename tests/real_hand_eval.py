@@ -17,7 +17,6 @@ Kết quả in ra và lưu logs/real_hand_eval_<nhãn>_<giờ>.csv (mỗi lần 
 import argparse
 import csv
 import math
-import os
 import statistics as st
 import sys
 import time

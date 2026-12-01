@@ -18,7 +18,6 @@ Mỗi lượt (theo các mốc s, a, b, f):
 In bảng, ghi <out>/app_task_trials.csv, <out>/app_task_summary.csv và hình <out>/fig_app_task.png.
 """
 import argparse
-import bisect
 import csv
 import re
 import statistics as st
@@ -136,7 +135,7 @@ def analyse_trial(tr, events, logs: Path):
         res["gui_slow_at_A_s"] = (ta - a) if ta else None
         res["speed_at_A"] = speed_value(da) if da else None
     if b:
-        tb, db = first_after(events, b - 2.0, "tốc độ", lambda d: (speed_value(d) or 0) >= 0.55, limit=30)
+        tb, _ = first_after(events, b - 2.0, "tốc độ", lambda d: (speed_value(d) or 0) >= 0.55, limit=30)
         res["gui_fast_at_B_s"] = (tb - b) if tb else None
     res["mode_changes"] = sum(1 for te, n, _ in events if n == "chế độ" and s <= te <= end)
     # khung camera

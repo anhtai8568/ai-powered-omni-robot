@@ -131,6 +131,7 @@ Kê robot lên (bánh không chạm đất) trước khi chạy motor. Lệnh `p
 | `python tests/test_hands_logic.py` | 55 kiểm tra logic tay bằng bàn tay giả, không cần camera |
 | `tests/handcursor_test.html` | 49 kiểm tra con trỏ trong trình duyệt: chạy `python -m http.server` ở thư mục gốc rồi mở trang này |
 | `python ai/demo.py` | Xem AI nhận hai tay, vai trò và con trỏ (`left` nếu thuận tay trái) |
+| `python tests/snapshot.py` | Chụp khung camera khi đang chạy server: Enter để chụp, hoặc `--every 3` tự chụp mỗi 3 giây. Lưu ảnh sạch và ảnh có khung xương tay vào `logs/snapshots/` |
 | `python tests/camera_fps_test.py` | Đo FPS camera theo từng khâu (tắt server trước) |
 | `python tests/real_hand_eval.py` | Đo rung và độ lệch click trên bàn tay thật (tắt server trước) |
 | `python tests/app_task_marker.py`, `app_task_analyze.py` | Thí nghiệm ứng dụng: đánh dấu mốc khi lái qua đường đi, rồi tính thời gian, lỗi, thao tác dashboard |

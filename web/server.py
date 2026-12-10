@@ -4,6 +4,7 @@ Server điều khiển robot: camera -> hai bàn tay -> (tay không thuận) l�
 Chạy: python web/server.py, mở http://127.0.0.1:8000/ (hoặc giơ tay trước camera 2 giây, trình duyệt tự mở)
 Biến môi trường: CAMERA_INDEX (mặc định 0), HOST (0.0.0.0 để máy khác truy cập), PORT (8000),
                  HAND_OPEN=0 để tắt việc tự mở trình duyệt khi giơ tay
+Chụp ảnh khung camera (cho bài báo, slide): python tests/snapshot.py, ảnh lưu ở logs/snapshots/
 
 Lệnh (vx, vy, w) theo chuẩn ROS, trong -1..1: vx > 0 tiến, vy > 0 sang trái, w > 0 xoay trái.
 """
@@ -21,7 +22,7 @@ from pathlib import Path
 import cv2
 import uvicorn
 from fastapi import FastAPI, WebSocket
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 BASE = Path(__file__).parent
@@ -108,6 +109,7 @@ class State:
         self.frame_count = 0
         self.fps = 0.0
         self.out = {"vx": 0.0, "vy": 0.0, "w": 0.0}
+        self.snap_waiters: list[asyncio.Future] = []  # yêu cầu chụp ảnh đang chờ khung kế tiếp
 
 
 state = State()
@@ -203,6 +205,40 @@ def process_frame(frame, t_frame=None):
     return frame
 
 
+SNAP_DIR = LOGS / "snapshots"
+SNAP_FIELDS = ["t", "raw", "overlay", "mode", "estop", "speed", "gesture", "ui_pose", "ui_hand", "drive_hand",
+               "robot", "rtt_ms", "vx", "vy", "w"]
+
+
+def save_snapshot(raw, overlay, t: float) -> dict:
+    """Lưu ảnh sạch (chưa vẽ) và ảnh có khung xương tay, kèm một dòng trạng thái trong snapshots.csv.
+
+    Giờ t dùng chung đồng hồ time.time() với logs/ai_*.csv và drive_*.csv, nên tra lại được trong log.
+    """
+    SNAP_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = f"{t:.3f}"  # cùng một chuỗi cho tên tệp và cột t, để không lệch do làm tròn
+    name = time.strftime("%Y%m%d_%H%M%S", time.localtime(int(stamp.split(".")[0]))) + "_" + stamp.split(".")[1]
+    raw_path, overlay_path = SNAP_DIR / f"{name}_raw.png", SNAP_DIR / f"{name}_overlay.png"
+    cv2.imwrite(str(raw_path), raw)
+    cv2.imwrite(str(overlay_path), overlay)
+    row = {
+        "t": stamp, "raw": raw_path.name, "overlay": overlay_path.name, "mode": state.mode,
+        "estop": int(state.estop), "speed": state.speed, "gesture": state.gesture or "",
+        "ui_pose": state.cursor["pose"], "ui_hand": int(state.hands["ui"]), "drive_hand": int(state.hands["drive"]),
+        "robot": int(robot.connected), "rtt_ms": round(robot.rtt_ms, 1) if robot.connected else "",
+        "vx": state.out["vx"], "vy": state.out["vy"], "w": state.out["w"],
+    }
+    index = SNAP_DIR / "snapshots.csv"
+    new = not index.exists()
+    with open(index, "a", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=SNAP_FIELDS)
+        if new:
+            w.writeheader()
+        w.writerow(row)
+    runlog.event("ảnh", name)
+    return row
+
+
 def encode_jpeg(frame):
     ok, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
     return buf.tobytes() if ok else None
@@ -279,7 +315,15 @@ async def video_loop():
             continue
         last = seq
         state.frame_count += 1
-        frame = await asyncio.to_thread(process_frame, frame, time.time())
+        t_frame = time.time()
+        raw = frame.copy() if state.snap_waiters else None  # chỉ sao chép khi có người yêu cầu chụp
+        frame = await asyncio.to_thread(process_frame, frame, t_frame)
+        if raw is not None:
+            waiters, state.snap_waiters = state.snap_waiters, []
+            row = await asyncio.to_thread(save_snapshot, raw, frame, t_frame)
+            for fut in waiters:
+                if not fut.done():
+                    fut.set_result(row)
         # Gửi con trỏ trước khi mã hóa JPEG: con trỏ không phải chờ hình
         await broadcast_json({"type": "cursor", **state.cursor})
         if HAND_OPEN and auto_open.update(any(state.hands.values()), bool(state.dashboards), time.time()):
@@ -375,6 +419,19 @@ async def index():
 
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+@app.post("/snapshot")
+async def snapshot():
+    """Lưu khung camera kế tiếp (ảnh sạch + ảnh có khung xương tay) vào logs/snapshots/."""
+    fut = asyncio.get_running_loop().create_future()
+    state.snap_waiters.append(fut)
+    try:
+        return await asyncio.wait_for(fut, 3.0)
+    except asyncio.TimeoutError:
+        if fut in state.snap_waiters:
+            state.snap_waiters.remove(fut)
+        return JSONResponse({"error": "không có khung camera nào trong 3 giây"}, status_code=503)
 
 
 async def handle_dashboard_message(d: dict):

@@ -97,6 +97,7 @@ gốc ở `docs/data/`.
 | Tài liệu | Tệp |
 |---|---|
 | Bài nghiên cứu (tiếng Anh và tiếng Việt, mẫu tạp chí Elsevier, 39 tài liệu tham khảo) | `reports/research_paper/paper_en.pdf`, `paper_vi.pdf` |
+| Highlights để nộp tạp chí (Elsevier yêu cầu tệp riêng) | `reports/research_paper/highlights.txt` |
 | Tài liệu kỹ thuật và thiết kế hệ thống | `reports/technical_document/report_en.pdf`, `report_vi.pdf` |
 | Giải thích bài nghiên cứu và cách đọc từng biểu đồ (Word) | `explain/Giai_thich_paper_VI.docx`, `Paper_Explained_EN.docx` |
 | Kịch bản thí nghiệm ứng dụng không chạm (chưa chạy) | `docs/app_task_protocol.md` |

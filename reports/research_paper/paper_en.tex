@@ -363,6 +363,21 @@ This study evaluates the system on one robot with one operator in a laboratory s
 \section{Conclusion}\label{sec:conclusion}
 A single webcam and a single ESP32 sufficed to operate a four-wheel omnidirectional robot and its dashboard at the same time: one hand for the interface and the other for driving. On the logged runs the link round trip was a few milliseconds at the median, the mean wheel-speed error was $1.5$--$3.2\,\%$ of full scale, and the encoder-derived body motion agreed with the commands within $2.5\,\%$. In later sessions with real hands the vision loop ran at $18.0$--$25.5$ fps and the median delay from the camera frame to half wheel speed was about $427$\,ms, so the interactive latency, not the link, is the limit to improve. The click anchor and the filter parameters need revisiting given the real-hand measurements. Beyond the user study, planned work includes pointing measures \cite{mackenzie1992}, a comparison with baseline controllers, a heading sensor and obstacle sensing.
 
+\section*{CRediT authorship contribution statement}
+\textbf{Tai Nguyen Anh:} Conceptualization, Methodology, Software, Investigation, Data curation, Formal analysis, Visualization, Writing -- original draft. \textbf{Raunak Raj:} Supervision, Writing -- review \& editing. \textbf{Sharma B. S S P M:} Supervision, Writing -- review \& editing. \textbf{Bela Shah:} Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The source code, firmware, logged data and analysis scripts are openly available at \url{https://github.com/anhtai8568/ai-powered-omni-robot}.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic) to assist with drafting and language editing of the text, LaTeX formatting, and writing data-analysis and plotting scripts. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
 \FloatBarrier
 \begin{thebibliography}{00}
 \bibitem{yang2020} G.-Z. Yang, B.~J. Nelson, R.~R. Murphy, H.~Choset, H.~Christensen, S.~H. Collins, P.~Dario, K.~Goldberg, K.~Ikuta, N.~Jacobstein, D.~Kragic, R.~H. Taylor, and M.~McNutt, ``Combating COVID-19---The role of robotics in managing public health and infectious diseases,'' \emph{Science Robotics}, vol.~5, no.~40, eabb5589, 2020, doi:10.1126/scirobotics.abb5589.

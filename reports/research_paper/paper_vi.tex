@@ -378,6 +378,21 @@ Nghiên cứu đánh giá hệ thống trên một robot với một người v�
 \section{Kết luận}\label{sec:conclusion}
 Một webcam và một ESP32 đủ để điều khiển đồng thời robot di động đa hướng bốn bánh và dashboard của nó: một tay cho giao diện và tay kia để lái. Trên các lần chạy đã ghi, độ trễ khứ hồi của đường truyền có trung vị vài mili giây, sai số tốc độ bánh trung bình là $1{,}5$--$3{,}2$\,\% tốc độ tối đa, và chuyển động thân suy ra từ encoder khớp với lệnh trong phạm vi $2{,}5$\,\%. Ở các phiên sau với bàn tay thật, vòng thị giác chạy $18{,}0$--$25{,}5$ khung/giây và trung vị độ trễ từ khung camera đến nửa tốc độ bánh khoảng $427$\,ms, nên độ trễ tương tác, chứ không phải đường truyền, là điểm cần cải thiện. Cơ chế neo điểm click và tham số bộ lọc cần được xem lại theo các phép đo trên tay thật. Ngoài khảo sát người dùng, hướng tiếp theo gồm các thước đo trỏ \cite{mackenzie1992}, so sánh với các bộ điều khiển cơ sở, cảm biến hướng và cảm biến vật cản.
 
+\section*{Đóng góp của các tác giả (CRediT)}
+\textbf{Tai Nguyen Anh:} Conceptualization, Methodology, Software, Investigation, Data curation, Formal analysis, Visualization, Writing -- original draft. \textbf{Raunak Raj:} Supervision, Writing -- review \& editing. \textbf{Sharma B. S S P M:} Supervision, Writing -- review \& editing. \textbf{Bela Shah:} Writing -- review \& editing.
+
+\section*{Tuyên bố về xung đột lợi ích}
+Các tác giả tuyên bố không có lợi ích tài chính hay quan hệ cá nhân nào có thể ảnh hưởng đến công trình được trình bày trong bài báo này.
+
+\section*{Dữ liệu}
+Mã nguồn, firmware, dữ liệu đã ghi và các script phân tích được công khai tại \url{https://github.com/anhtai8568/ai-powered-omni-robot}.
+
+\section*{Tài trợ}
+Nghiên cứu này không nhận tài trợ riêng từ cơ quan tài trợ nào thuộc khu vực công, thương mại hay phi lợi nhuận.
+
+\section*{Tuyên bố sử dụng AI tạo sinh và công nghệ hỗ trợ bởi AI trong quá trình chuẩn bị bản thảo}
+Trong quá trình chuẩn bị bài báo, các tác giả đã dùng Claude (Anthropic) để hỗ trợ soạn và biên tập ngôn ngữ, định dạng LaTeX, và viết các script phân tích dữ liệu và vẽ hình. Sau khi dùng công cụ này, các tác giả đã kiểm tra, chỉnh sửa nội dung khi cần và chịu hoàn toàn trách nhiệm về nội dung của bài báo.
+
 \FloatBarrier
 \begin{thebibliography}{00}
 \bibitem{yang2020} G.-Z. Yang, B.~J. Nelson, R.~R. Murphy, H.~Choset, H.~Christensen, S.~H. Collins, P.~Dario, K.~Goldberg, K.~Ikuta, N.~Jacobstein, D.~Kragic, R.~H. Taylor, and M.~McNutt, ``Combating COVID-19---The role of robotics in managing public health and infectious diseases,'' \emph{Science Robotics}, vol.~5, no.~40, eabb5589, 2020, doi:10.1126/scirobotics.abb5589.

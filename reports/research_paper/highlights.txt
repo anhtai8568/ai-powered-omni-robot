@@ -1,0 +1,7 @@
+Highlights
+
+- One webcam serves two hands: one drives an omni robot, the other operates the GUI
+- Driving, mode, speed and emergency stop are all done without touching any device
+- Per-wheel dead-zone feed-forward plus PI keeps mean wheel-speed error at 1.5-3.2%
+- A UDP link over the robot's own Wi-Fi gives a 6.6-8.1 ms median round trip
+- Results come from 13,080 logged control cycles of a real four-wheel omni robot

@@ -101,8 +101,8 @@ gốc ở `docs/data/`.
 | Giải thích bài nghiên cứu và cách đọc từng biểu đồ (Word) | `explain/Giai_thich_paper_VI.docx`, `Paper_Explained_EN.docx` |
 | Kịch bản thí nghiệm ứng dụng không chạm (chưa chạy) | `docs/app_task_protocol.md` |
 
-Tác giả bài nghiên cứu: Tai Nguyen Anh (Phenikaa University, tác giả liên hệ), Raunak Raj và Sharma B. S S P M
-(Parul University, Ấn Độ).
+Tác giả bài nghiên cứu: Tai Nguyen Anh (Phenikaa University, tác giả liên hệ), Raunak Raj, Sharma B. S S P M và
+Bela Shah (Parul University, Ấn Độ).
 
 Dựng lại: `python reports/make_figures.py` và `python reports/session2.py` sinh hình và số liệu vào
 `reports/figures/`; PDF dựng bằng Tectonic (`tectonic paper_vi.tex`, bản tiếng Việt cần XeTeX) hoặc TeX Live;

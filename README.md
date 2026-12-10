@@ -1,7 +1,7 @@
 # AI-Powered Omni Robot
 
-**Đề tài:** *A Vision-Based Dual-Mode Hand Gesture Interface for Simultaneous GUI Interaction and Teleoperation of a
-Four-Wheel Omnidirectional Mobile Robot* (cùng tên với bài nghiên cứu; "AI-Powered Omni Robot" là tên ngắn của project).
+**Đề tài:** *A Touch-Free Bimanual Gesture Interface for Simultaneous GUI Control and Teleoperation of an Omnidirectional Robot*
+(cùng tên với bài nghiên cứu; "AI-Powered Omni Robot" là tên ngắn của project).
 
 Robot omni 4 bánh (bánh chéo 45°) vận hành **hoàn toàn không chạm** bằng hai bàn tay trước một webcam laptop:
 **tay thuận** điều khiển giao diện web (con trỏ, click, kéo thanh trượt, dừng khẩn cấp), **tay không thuận** lái robot.

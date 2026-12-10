@@ -171,8 +171,8 @@ class Builder:
 def build_vi():
     b = Builder()
     b.title("Đọc hiểu bài báo nghiên cứu",
-            "Giải thích bằng tiếng Việt cho bài: “A Vision-Based Dual-Mode Hand Gesture "
-            "Interface … Four-Wheel Omnidirectional Mobile Robot” (reports/research_paper/paper_vi.pdf "
+            "Giải thích bằng tiếng Việt cho bài: “A Touch-Free Bimanual Gesture Interface for Simultaneous "
+            "GUI Control and Teleoperation of an Omnidirectional Robot” (reports/research_paper/paper_vi.pdf "
             "và paper_en.pdf, bản v2 đã sửa theo góp ý của thầy). Hai bản vi và en có cùng nội dung, cùng mẫu "
             "Elsevier, cùng số mục, số bảng, số hình và số liệu.")
 
@@ -686,8 +686,8 @@ def build_vi():
 def build_en():
     b = Builder()
     b.title("Reading the Research Paper: A Simple Guide",
-            "Plain-English guide to “A Vision-Based Dual-Mode Hand Gesture Interface … Four-Wheel "
-            "Omnidirectional Mobile Robot” (reports/research_paper/paper_en.pdf, Elsevier journal layout, "
+            "Plain-English guide to “A Touch-Free Bimanual Gesture Interface for Simultaneous GUI Control "
+            "and Teleoperation of an Omnidirectional Robot” (reports/research_paper/paper_en.pdf, Elsevier journal layout, "
             "version 2 after the supervisor's feedback). The Vietnamese paper (paper_vi.pdf) is a translation "
             "with the same layout, section, table and figure numbers.")
 

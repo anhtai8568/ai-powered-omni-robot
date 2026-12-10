@@ -620,15 +620,14 @@ def build_vi():
         "trỏ **tới được mép**, chưa chứng minh giảm mất tay.",
     ])
 
-    b.h2("Mục 7 và 8. Hạn chế và Kết luận")
-    b.p("**Hạn chế** (bài tự nêu): chỉ 1 robot, 1 mặt sàn, 1 người; chưa khảo sát người dùng; đo con trỏ trên tay thật chỉ "
-        "có 12 lần bấm; chưa so sánh bộ điều khiển với phương án cơ sở; độ trễ đầu-cuối chỉ có 15 lần; chưa đo độ mỏi tay khi "
-        "giơ tay lâu; giống phần lớn các hệ thống không chạm khác, **chưa thử trong bệnh viện hay phòng sạch thật**; **không "
-        "có cảm biến vật cản**, người điều khiển là lớp an toàn duy nhất.")
+    b.h2("Mục 7 và 8. Hạn chế và hướng phát triển, Kết luận")
+    b.p("**Hạn chế và hướng phát triển** (một đoạn ngắn): bài nêu phạm vi nghiên cứu là **1 robot, 1 người, trong phòng thí "
+        "nghiệm**, là bước kiểm chứng ban đầu; bước tiếp theo là **khảo sát người dùng** với nhiều người, gồm thí nghiệm ứng "
+        "dụng ở Mục 3 và bảng hỏi chuẩn; việc thử trong **bệnh viện hoặc phòng sạch** và **cảm biến vật cản** để lại cho "
+        "nghiên cứu sau. Các giới hạn nhỏ hơn (số lần đo ít) đã được nói ngay tại từng mục kết quả, nên không nhắc lại ở đây.")
     b.p("**Kết luận:** một webcam + một ESP32 là đủ để vừa lái robot omni vừa dùng dashboard bằng hai tay. Mạng chỉ mất vài ms, "
         "bánh bám tốc độ tốt, robot đi đúng hướng. **Phần cần cải thiện là độ trễ tương tác (khoảng 427 ms)**, không phải mạng. "
-        "Việc tiếp theo: **thí nghiệm ứng dụng** (người vận hành lái robot qua một đường đi và đổi cài đặt trên dashboard "
-        "mà không chạm thiết bị nào), khảo sát người dùng bằng bảng hỏi chuẩn (SUS về độ dễ dùng, NASA-TLX về mức tải), "
+        "Ngoài khảo sát người dùng (bảng hỏi SUS về độ dễ dùng, NASA-TLX về mức tải), việc tiếp theo gồm đo hiệu năng trỏ, "
         "so sánh với bộ điều khiển cơ sở, thêm cảm biến hướng và cảm biến vật cản.")
 
     # ---------------- Part 4
@@ -1131,17 +1130,16 @@ def build_en():
         "numbers only show the cursor **can reach the edge**, not that hand loss went down.",
     ])
 
-    b.h2("Sections 7 and 8. Limitations and conclusion")
-    b.p("**Limitations** (the paper lists them itself): only 1 robot, 1 floor, 1 person; no user study; real-hand cursor tests "
-        "had only 12 clicks; no comparison of the controller with a baseline; end-to-end delay from only 15 events; arm "
-        "tiredness was not measured; like most touch-free systems, **not tested in a real hospital or clean room**; **no "
-        "obstacle sensor**, so the human driver is the only safety layer.")
+    b.h2("Sections 7 and 8. Limitations and future work, conclusion")
+    b.p("**Limitations and future work** (one short paragraph): the study used **1 robot and 1 operator in a lab**, a "
+        "normal first validation; the next step is a **user study** with several people, including the application task of "
+        "Section 3 and standard questionnaires; tests in a **hospital or clean room** and an **obstacle sensor** are left for "
+        "later. Smaller limits (few measurements) are stated inside each results section, so they are not repeated here.")
     b.p("**Conclusion:** one webcam and one ESP32 are enough to drive an omni robot and use its dashboard at the same time with "
         "two hands. The network takes a few ms, the wheels track well, and the robot moves in the right direction. **What needs "
-        "work is the interaction delay (about 427 ms)**, not the network. Next steps: an **application task** (people drive "
-        "the robot along a course and change settings on the dashboard without touching any device), a user study with "
-        "standard questionnaires (SUS for ease of use, NASA-TLX for workload), comparison with baseline controllers, a "
-        "heading sensor and obstacle sensors.")
+        "work is the interaction delay (about 427 ms)**, not the network. Besides the user study (SUS for ease of use, "
+        "NASA-TLX for workload), next steps are pointing measures, comparison with baseline controllers, a heading sensor "
+        "and obstacle sensors.")
 
     b.pagebreak()
     b.h1("Part 4. Quick memory and self-test")

@@ -434,6 +434,15 @@ async def snapshot():
         return JSONResponse({"error": "không có khung camera nào trong 3 giây"}, status_code=503)
 
 
+@app.post("/mode/{mode}")
+async def set_mode(mode: str):
+    """Đổi chế độ (manual / gesture) giống nút trên dashboard; tests/snapshot.py --guided dùng để chụp tay lái."""
+    if mode not in ("manual", "gesture"):
+        return JSONResponse({"error": "mode phải là manual hoặc gesture"}, status_code=400)
+    await handle_dashboard_message({"type": "mode", "mode": mode})
+    return {"mode": state.mode}
+
+
 async def handle_dashboard_message(d: dict):
     kind = d.get("type")
     if kind == "cmd":

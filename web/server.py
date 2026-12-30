@@ -4,7 +4,6 @@ Server điều khiển robot: camera -> hai bàn tay -> (tay không thuận) l�
 Chạy: python web/server.py, mở http://127.0.0.1:8000/ (hoặc giơ tay trước camera 2 giây, trình duyệt tự mở)
 Biến môi trường: CAMERA_INDEX (mặc định 0), HOST (0.0.0.0 để máy khác truy cập), PORT (8000),
                  HAND_OPEN=0 để tắt việc tự mở trình duyệt khi giơ tay
-                 PINCH_SPEED=1 để THỬ chỉnh tốc độ bằng độ mở ngón cái - ngón trỏ (ai/ui/pinch_speed.py); mặc định tắt
 Chụp ảnh khung camera (cho bài báo, slide): python tests/snapshot.py, ảnh lưu ở logs/snapshots/
 
 Lệnh (vx, vy, w) theo chuẩn ROS, trong -1..1: vx > 0 tiến, vy > 0 sang trái, w > 0 xoay trái.
@@ -33,7 +32,6 @@ from ai.drive.command import GestureFilter, to_command  # noqa: E402
 from ai.drive.gestures import classify  # noqa: E402
 from ai.hands import Hand, HandTracker, RoleAssigner, draw_hand, split_roles  # noqa: E402
 from ai.ui.cursor import Cursor  # noqa: E402
-from ai.ui.pinch_speed import THUMB_TIP, PinchSpeed  # noqa: E402
 from communication.robot_link import RobotLink  # noqa: E402
 from web.runlog import RunLog  # noqa: E402
 
@@ -55,7 +53,6 @@ CAMERA_WIDTH = int(os.environ.get("CAMERA_WIDTH", "1280"))
 CAMERA_HEIGHT = int(os.environ.get("CAMERA_HEIGHT", "720"))
 DETECT_WIDTH = 640
 HAND_OPEN = os.environ.get("HAND_OPEN", "1") != "0"
-PINCH_SPEED = os.environ.get("PINCH_SPEED", "0") == "1"  # thử nghiệm, chưa có trong bài báo
 OPEN_HOLD = 2.0       # giây giơ tay liên tục thì tự mở trình duyệt
 OPEN_COOLDOWN = 30.0  # giây tối thiểu giữa hai lần tự mở
 
@@ -101,7 +98,6 @@ class State:
         self.manual_cmd = (0.0, 0.0, 0.0)
         self.manual_ts = 0.0
         self.speed = 0.5                     # tốc độ tối đa (0.1..1), chỉnh bằng thanh trên dashboard
-        self.speed_changed = False           # AI vừa đổi tốc độ (độ mở hai ngón): video_loop gửi trạng thái mới
         self.gesture = None                  # tên cử chỉ đã lọc nhiễu (tay lái)
         self.dominant = "right"              # tay thuận: điều khiển giao diện; tay còn lại lái robot
         self.region = 1.0                    # vùng tay hoạt động (phần khung camera ứng với cả màn hình); 1.0 = con trỏ đúng đầu ngón tay
@@ -121,7 +117,6 @@ cam = Camera(index=CAMERA_INDEX, width=CAMERA_WIDTH, height=CAMERA_HEIGHT, fps=3
 tracker = HandTracker()
 roles = RoleAssigner()
 cursor = Cursor()
-pinch = PinchSpeed()
 gesture_filter = GestureFilter(hold=4, stop_hold=6)  # số khung cần giữ: di chuyển / dừng
 
 
@@ -196,16 +191,6 @@ def process_frame(frame, t_frame=None):
 
     cursor.region = state.region
     state.cursor = cursor.update(ui_hand.pts if ui_hand else None, w, h, time.monotonic())
-    if PINCH_SPEED:
-        new = pinch.update(ui_hand.pts if ui_hand else None, time.monotonic())
-        ps = pinch.state()
-        if ps["active"]:  # đang chỉnh tốc độ: ẩn con trỏ để không click hay kéo nhầm
-            state.cursor["pose"] = "idle"
-        state.cursor["pinch"] = ps
-        if new is not None and abs(new / 100 - state.speed) > 1e-9:
-            state.speed = new / 100
-            state.speed_changed = True
-            runlog.event("tốc độ (độ mở hai ngón)", f"{state.speed:.2f}")
     state.hands = {"ui": ui_hand is not None, "drive": drive_hand is not None}
 
     runlog.ai_row(t_frame if t_frame is not None else time.time(), (t_infer - t_start) * 1000,
@@ -214,15 +199,7 @@ def process_frame(frame, t_frame=None):
 
     scaled = lambda hd: hd if k == 1 else Hand(pts=[(x * k, y * k) for x, y in hd.pts], label=hd.label, side=hd.side)
     if ui_hand:
-        ps = state.cursor.get("pinch", {})
-        if ps.get("active"):
-            hd = scaled(ui_hand)
-            # vàng: nấc đang chờ áp dụng; xanh lá: đã áp dụng
-            col = (0, 220, 0) if ps["progress"] >= 1 else (0, 220, 255)
-            cv2.line(frame, tuple(map(int, hd.pts[THUMB_TIP])), tuple(map(int, hd.pts[8])), col, round(4 * k))
-            draw_hand(frame, hd, "ui", f"SPEED {ps['pct']}%" + (" OK" if ps["progress"] >= 1 else ""), k)
-        else:
-            draw_hand(frame, scaled(ui_hand), "ui", f"UI {state.cursor['pose']}", k)
+        draw_hand(frame, scaled(ui_hand), "ui", f"UI {state.cursor['pose']}", k)
     if drive_hand:
         draw_hand(frame, scaled(drive_hand), "drive", f"DRIVE {state.gesture or '-'}", k)
     return frame
@@ -347,9 +324,6 @@ async def video_loop():
             for fut in waiters:
                 if not fut.done():
                     fut.set_result(row)
-        if state.speed_changed:  # tốc độ do độ mở hai ngón đặt: báo dashboard (thanh tốc độ nhảy theo)
-            state.speed_changed = False
-            await broadcast_status()
         # Gửi con trỏ trước khi mã hóa JPEG: con trỏ không phải chờ hình
         await broadcast_json({"type": "cursor", **state.cursor})
         if HAND_OPEN and auto_open.update(any(state.hands.values()), bool(state.dashboards), time.time()):
@@ -550,8 +524,6 @@ def lan_ip() -> str:
 
 if __name__ == "__main__":
     print(f"Dashboard: http://127.0.0.1:{PORT}/")
-    if PINCH_SPEED:
-        print("THỬ NGHIỆM: chỉnh tốc độ bằng độ mở ngón cái - ngón trỏ (tư thế L của tay thuận)")
     if HOST != "127.0.0.1":
         print(f"Từ máy khác trong mạng: http://{lan_ip()}:{PORT}/  (ai cũng điều khiển được, chỉ dùng mạng tin cậy)")
     uvicorn.run(app, host=HOST, port=PORT, log_level="warning")

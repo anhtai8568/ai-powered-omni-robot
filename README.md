@@ -86,7 +86,7 @@ khoảng 1,35 lần, đường cong mượt) để chạm góc màn hình khi ta
 | Bám tốc độ từng bánh | sai số trung bình 1,5–3,2% tốc độ tối đa |
 | Chuyển động robot so với lệnh (từ encoder) | lệch 0,1–2,5% |
 | Từ khung camera chốt cử chỉ đến bánh đạt 50% tốc độ | trung vị 427 ms (phần lớn là tăng tốc có chủ ý) |
-| Kiểm thử tự động | 55 (logic tay) + 49 (con trỏ trong trình duyệt), đều đạt |
+| Kiểm thử tự động | 55 (logic tay) + 63 (con trỏ trong trình duyệt), đều đạt |
 
 Kết quả âm, báo cáo trung thực: bộ lọc One-Euro và cơ chế neo điểm click giúp nhiều trên bàn tay mô phỏng nhưng gần
 như không có lợi trên bàn tay thật (rung chỉ giảm 5%). Mọi số liệu đến từ một robot và một người vận hành; dữ liệu

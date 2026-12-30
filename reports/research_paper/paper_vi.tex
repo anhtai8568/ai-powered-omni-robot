@@ -249,7 +249,14 @@ sp & 0,060 & 0,464 & 1,7 & 2,5 \\
 %--------------------------------------------------------------------
 \section{Thực nghiệm}\label{sec:experiments}
 \subsection{Thiết lập}\label{sec:setup}
-Host là laptop Intel Core i5-13420H (12 luồng, 15\,GB RAM) chạy Linux, Python 3.12, MediaPipe 1.2.0 (CPU) và OpenCV 5.0. Robot là ESP32 DevKit V1 với hai mô-đun L298N, bốn động cơ GM25-370 và nguồn $12$\,V. Ba lần chạy trên sàn được ghi ở $20$\,Hz (Bảng~\ref{tab:data}); hai lần đầu dùng phiên bản một tay (v1) và lần thứ ba dùng phiên bản hai tay (v2). Trong lần chạy thủ công có $389$ dòng ở chế độ cử chỉ. Các dòng ghi khi nguồn motor tắt ($53$ dòng ở lần chạy thủ công) bị loại. Chỉ dùng một người vận hành và một robot. Dashboard được mô tả trong tài liệu kỹ thuật đi kèm.
+Host là laptop Intel Core i5-13420H (12 luồng, 15\,GB RAM) chạy Linux, Python 3.12, MediaPipe 1.2.0 (CPU) và OpenCV 5.0. Robot (Hình~\ref{fig:robot}) là ESP32 DevKit V1 với hai mô-đun L298N, bốn động cơ GM25-370 và nguồn $12$\,V. Ba lần chạy trên sàn được ghi ở $20$\,Hz (Bảng~\ref{tab:data}); hai lần đầu dùng phiên bản một tay (v1) và lần thứ ba dùng phiên bản hai tay (v2). Trong lần chạy thủ công có $389$ dòng ở chế độ cử chỉ. Các dòng ghi khi nguồn motor tắt ($53$ dòng ở lần chạy thủ công) bị loại. Chỉ dùng một người vận hành và một robot. Dashboard được mô tả trong tài liệu kỹ thuật đi kèm.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.74\columnwidth]{fig_robot.jpg}
+  \caption{Robot mẫu nhìn từ trên xuống: bốn bánh omni bố trí chữ X, dẫn động bởi động cơ GM25-370 có encoder Hall, hai mạch L298N (giữa), ESP32 DevKit V1 (bên phải) và nút dừng dạng nấm trên đường nguồn pin (bên trái).}
+  \label{fig:robot}
+\end{figure}
 
 \begin{table}[!t]
 \caption{Các lần chạy. RTT là độ trễ khứ hồi UDP: trung vị / phân vị 95 / lớn nhất.}

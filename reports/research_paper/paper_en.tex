@@ -234,7 +234,14 @@ RR & 0.060 & 0.464 & 1.7 & 2.5 \\
 %--------------------------------------------------------------------
 \section{Experiments}\label{sec:experiments}
 \subsection{Setup}\label{sec:setup}
-The host is a laptop with an Intel Core i5-13420H (12 threads, 15\,GB RAM) running Linux, Python 3.12, MediaPipe 1.2.0 (CPU) and OpenCV 5.0. The robot is an ESP32 DevKit V1 with two L298N modules, four GM25-370 motors and a $12\,\mathrm{V}$ supply. Three runs on a floor were logged at $20\,\mathrm{Hz}$ (Table~\ref{tab:data}); the first two use the single-hand version (v1) and the third the dual-hand version (v2). In the manual run, $389$ of the logged rows belong to gesture mode. Rows recorded while the motor supply was off ($53$ rows in the manual run) are excluded. Only one operator and one robot were used. The dashboard is described in the accompanying technical report.
+The host is a laptop with an Intel Core i5-13420H (12 threads, 15\,GB RAM) running Linux, Python 3.12, MediaPipe 1.2.0 (CPU) and OpenCV 5.0. The robot (Fig.~\ref{fig:robot}) is an ESP32 DevKit V1 with two L298N modules, four GM25-370 motors and a $12\,\mathrm{V}$ supply. Three runs on a floor were logged at $20\,\mathrm{Hz}$ (Table~\ref{tab:data}); the first two use the single-hand version (v1) and the third the dual-hand version (v2). In the manual run, $389$ of the logged rows belong to gesture mode. Rows recorded while the motor supply was off ($53$ rows in the manual run) are excluded. Only one operator and one robot were used. The dashboard is described in the accompanying technical report.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.74\columnwidth]{fig_robot.jpg}
+  \caption{The prototype seen from above: four omni wheels in the X-configuration driven by GM25-370 motors with Hall encoders, two L298N drivers (centre), the ESP32 DevKit V1 (right) and a mushroom-head stop switch on the battery line (left).}
+  \label{fig:robot}
+\end{figure}
 
 \begin{table}[!t]
 \caption{Logged runs. RTT is the UDP round-trip time: median / 95th percentile / maximum.}

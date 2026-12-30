@@ -240,5 +240,68 @@ c = Cursor()
 run(c, [make_hand({"index"}) for _ in range(15)])
 check("mất tay ở giữa khung: chỉ ân hạn 0.3 s như cũ", c.update(None, W, H, 15 / 30 + 0.7)["pose"] == "none")
 
+# ---- Thử nghiệm: chỉnh tốc độ bằng độ mở ngón cái - ngón trỏ (ai/ui/pinch_speed.py) ----
+from ai.ui.pinch_speed import PinchSpeed, aperture  # noqa: E402
+
+
+def make_l(a, scale=1.0, extended=frozenset({"index"}), thumb_out=True):
+    """Tư thế L: ngón trỏ duỗi lên, đầu ngón cái nằm ngang cách đầu ngón trỏ a lần cỡ bàn tay (cổ tay - gốc giữa).
+    thumb_out=False: ngón cái gập sát gốc ngón trỏ (tư thế trỏ bình thường). scale: phóng quanh cổ tay (tay gần camera)."""
+    pts = make_hand(set(extended))
+    palm = math.dist(pts[0], pts[9])
+    pts[4] = (pts[8][0] - a * palm, pts[8][1]) if thumb_out else (pts[5][0] - 5, pts[5][1] + 5)
+    wx, wy = pts[0]
+    return [(wx + (x - wx) * scale, wy + (y - wy) * scale) for x, y in pts]
+
+
+def feed(ps, frames, t0, fps=30):
+    """Đưa lần lượt các khung vào PinchSpeed, trả về (các tốc độ được áp dụng, thời điểm kế tiếp)."""
+    out = []
+    for i, pts in enumerate(frames):
+        v = ps.update(pts, t0 + i / fps)
+        if v is not None:
+            out.append(v)
+    return out, t0 + len(frames) / fps
+
+
+check("độ mở chuẩn hóa không đổi khi tay lại gần camera gấp đôi",
+      abs(aperture(make_l(1.0))[0] - aperture(make_l(1.0, scale=2.0))[0]) < 1e-9)
+ps = PinchSpeed()
+got, t = feed(ps, [make_l(1.0, thumb_out=False) for _ in range(30)], 0.0)
+check("tư thế trỏ (ngón cái gập) không vào chế độ chỉnh tốc độ", not ps.active and got == [])
+ps = PinchSpeed()
+got, t = feed(ps, [make_l(1.0) for _ in range(4)], 0.0)
+check("tư thế L mới 4 khung: chưa vào chế độ", not ps.active)
+got, t = feed(ps, [make_l(1.0) for _ in range(10)], t)
+check("tư thế L 14 khung: đã vào chế độ, nấc 70% chưa áp dụng (chưa đứng yên 0.5 s)", ps.active and got == [])
+got, t = feed(ps, [make_l(1.0) for _ in range(15)], t)
+check(f"giữ yên đủ 0.5 s: áp dụng 70% đúng một lần (được {got})", got == [70])
+got, t = feed(ps, [make_l(1.0) for _ in range(30)], t)
+check("giữ yên tiếp: không gửi lại", got == [])
+# khép nhanh trong 0.2 s rồi rút tay: các nấc đi qua không được áp dụng
+got, t = feed(ps, [make_l(1.0 - 0.7 * (i + 1) / 6) for i in range(6)] + [None] * 5, t)
+check(f"khép nhanh rồi rút tay: tốc độ giữ 70% (không áp dụng nấc nào, được {got})", got == [] and not ps.active)
+ps = PinchSpeed()
+got, t = feed(ps, [make_l(1.0) for _ in range(25)], 0.0)
+got, t = feed(ps, [make_l(1.0, extended=frozenset()) for _ in range(5)], t)
+check("nắm tay (gập ngón trỏ) 3 khung: thoát chế độ, không đổi tốc độ", not ps.active and got == [])
+ps = PinchSpeed()
+got, t = feed(ps, [make_l(1.0) for _ in range(25)], 0.0)
+got, t = feed(ps, [make_l(1.0, extended=frozenset({"index", "middle"})) for _ in range(5)], t)
+check("duỗi thêm ngón giữa: thoát chế độ", not ps.active and got == [])
+# biên giữa nấc 6 (70%) và 7 (80%) là p = 6.5 <=> a = 0.3 + 6.5/9 = 1.022; rung quanh biên không làm nhảy nấc
+ps = PinchSpeed()
+rng = random.Random(3)
+got, t = feed(ps, [make_l(1.0) for _ in range(25)], 0.0)
+got, t = feed(ps, [make_l(1.022 + rng.uniform(-0.02, 0.02)) for _ in range(60)], t)
+check(f"rung quanh biên hai nấc (+-0.02): giữ 70% (được {got})", got == [] and ps.state()["pct"] == 70)
+got, t = feed(ps, [make_l(0.5) for _ in range(20)], t)
+check(f"chủ ý khép về a = 0.5 rồi giữ 0.5 s: áp dụng 30% (được {got})", got == [30])
+got, t = feed(ps, [make_l(2.0) for _ in range(20)], t)
+check(f"mở quá cỡ: kẹp ở 100% (được {got})", got == [100])
+got, t = feed(ps, [make_l(0.0) for _ in range(20)], t)
+check(f"khép sát (ngón trỏ vẫn duỗi): kẹp ở 10% (được {got})", got == [10])
+check("state() khi đang chỉnh: có nấc và tiến độ", ps.state()["active"] and ps.state()["progress"] == 1.0)
+
 print(f"\n{'TẤT CẢ ĐỀU ĐẠT' if check.failed == 0 else str(check.failed) + ' BÀI KHÔNG ĐẠT'}")
 sys.exit(1 if check.failed else 0)

@@ -17,6 +17,7 @@
 <button id="b1" class="box" data-hand="button" style="left:100px;top:100px;width:120px;height:40px">Nút 1</button>
 <button id="b2" class="box" data-hand="button" style="left:300px;top:100px;width:120px;height:40px">Nút 2</button>
 <input id="sl" data-hand="slider" type="range" min="10" max="100" value="50" style="position:absolute;left:100px;top:200px;width:400px;margin:0;padding:0">
+<input id="sp" data-hand="slider" type="range" min="10" max="100" step="10" value="50" style="position:absolute;left:100px;top:250px;width:360px;margin:0;padding:0">
 <div id="pad" class="box" data-hand="pad" style="left:100px;top:300px;width:120px;height:120px"></div>
 <button id="hold" class="box" data-hand="hold" style="left:300px;top:340px;width:120px;height:40px">Giữ</button>
 <div id="plain" class="box" style="left:100px;top:460px;width:120px;height:40px">Không data-hand</div>
@@ -148,6 +149,68 @@
   hold('point', 360, 212, 100);
   ok('nhả ngón giữa: hết nắm', !sl.classList.contains('hand-grab'));
   reset();
+
+  // 5e. Thanh nấc 10 (như thanh tốc độ): độ trễ chuyển nấc, và rút tay ra thì giữ nấc ngón tay đã dừng lại.
+  // Thanh rộng 360 px cho 90 đơn vị: một nấc = 40 px; phải vượt biên nửa nấc thêm 0.3 nấc (tổng 32 px) mới đổi.
+  {
+    const sp = $('sp');
+    let spInput = 0;
+    sp.addEventListener('input', () => spInput++);
+    const Y = 258;
+    sp.value = 50;
+    hold('point', 200, Y, 900);
+    ok('thanh nấc 10: giữ yên thì nắm, giá trị vẫn 50', sp.classList.contains('hand-grab') && Number(sp.value) === 50);
+    move('point', 200, 230, Y, 200); hold('point', 230, Y, 100);
+    ok(`đi 30 px (dưới 32 px): chưa đổi nấc (${sp.value})`, Number(sp.value) === 50);
+    move('point', 230, 236, Y, 100); hold('point', 236, Y, 100);
+    ok(`đi 36 px: lên đúng một nấc, 60 (${sp.value})`, Number(sp.value) === 60);
+    const n0 = spInput;
+    for (let i = 0; i < 20; i++) step('point', 260 + (i % 2 ? 6 : -6), Y);  // rung +-6 px quanh biên 60/70
+    ok(`rung +-6 px quanh biên hai nấc: giữ 60, không phát input (${sp.value}, ${spInput - n0} lần)`, Number(sp.value) === 60 && spInput === n0);
+    move('point', 260, 280, Y, 150); hold('point', 280, Y, 400);   // dừng yên 0.4 s ở 70
+    ok(`dừng yên ở 70 (${sp.value})`, Number(sp.value) === 70);
+    move('point', 280, 400, Y, 200);                                // rút tay: ngón trỏ trượt sang phải...
+    ok(`lúc rút tay ngón trỏ trượt: giá trị chạy theo (${sp.value})`, Number(sp.value) >= 90);
+    hold('none', 400, Y, 100);                                      // ...rồi mất tay
+    ok(`mất tay: trở về nấc đã dừng, 70 (${sp.value})`, Number(sp.value) === 70 && !sp.classList.contains('hand-grab'));
+    reset();
+
+    sp.value = 50;
+    hold('point', 200, Y, 900);
+    move('point', 200, 290, Y, 200); hold('point', 290, Y, 400);
+    move('point', 290, 150, Y + 80, 200);                           // hạ tay xuống, ngón trỏ kéo sang trái
+    hold('idle', 150, Y + 80, 100);
+    ok(`hạ tay (idle) sau khi đã dừng ở 70: giữ 70 (${sp.value})`, Number(sp.value) === 70);
+    reset();
+
+    sp.value = 50;
+    hold('point', 200, Y, 900);
+    move('point', 200, 330, Y, 200);
+    hold('none', 330, Y, 100);
+    ok(`chưa dừng yên ở nấc nào mà mất tay: trở về giá trị lúc nắm, 50 (${sp.value})`, Number(sp.value) === 50);
+    reset();
+
+    sp.value = 50;
+    hold('point', 200, Y, 900);
+    move('point', 200, 320, Y, 200); hold('point', 320, Y, 1000);   // dừng yên quá 0.8 s: nhả bình thường
+    ok(`dừng yên để nhả: giữ 80 (${sp.value}), thanh đã nhả`, Number(sp.value) === 80 && !sp.classList.contains('hand-grab'));
+    move('point', 320, 450, Y, 200); hold('none', 450, Y, 100);
+    ok('đã nhả rồi rút tay: không đổi', Number(sp.value) === 80);
+    reset();
+
+    sp.value = 50;
+    hold('click', 200, Y, 200);                                     // nắm bằng ngón giữa
+    move('click', 200, 360, Y, 300); hold('click', 360, Y, 400);    // kéo tới 90, dừng yên
+    ok(`kéo bằng ngón giữa tới 90 (${sp.value})`, Number(sp.value) === 90);
+    move('click', 360, 460, Y, 150); hold('none', 460, Y, 100);
+    ok(`kéo bằng ngón giữa rồi rút tay: trở về 90 (${sp.value})`, Number(sp.value) === 90);
+    reset();
+    hold('click', 200, Y, 200);
+    move('click', 200, 120, Y, 300); hold('click', 120, Y, 100);
+    hold('point', 120, Y, 100);                                     // nhả ngón giữa ngay (chưa dừng yên)
+    ok(`nhả ngón giữa = xác nhận: giữ giá trị hiện tại (${sp.value})`, Number(sp.value) === 70 && !sp.classList.contains('hand-grab'));
+    reset();
+  }
 
   // 6. Cần lái
   hold('click', 160, 360, 100);

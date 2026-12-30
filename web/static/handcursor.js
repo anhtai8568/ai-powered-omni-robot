@@ -12,7 +12,9 @@
 //
 // Phần tử dùng được bằng tay là phần tử có thuộc tính data-hand:
 //   button  click khi giữ yên hoặc khi bấm ngón giữa
-//   slider  <input type=range>: giữ yên để nắm rồi di ngón tay (tăng giảm theo, không nhảy), hoặc bấm giữ rồi kéo
+//   slider  <input type=range>: giữ yên để nắm rồi di ngón tay (tăng giảm theo, không nhảy), hoặc bấm giữ rồi kéo.
+//           Đổi theo nấc `step` (thanh tốc độ: 10 %). Mất tay / hạ tay khi đang nắm thì giá trị trở về nấc mà ngón
+//           tay đã dừng lại lần cuối (động tác rút tay ra không làm trượt giá trị).
 //   pad     cần lái: bấm giữ rồi kéo
 //   hold    nút giữ để chạy (xoay): bấm giữ, nhả thì thôi
 //   info    chỉ rê để xem thông số
@@ -24,6 +26,8 @@ window.HandCursor = (() => {
   const GRAB_MOVED = 12;    // px: ngón tay đi quá mức này kể từ lúc nắm thanh thì tính là đã bắt đầu kéo
   const GRAB_STILL = 10;    // px: đang nắm thanh, ngón tay lệch quá mức này thì tính là chưa đứng yên
   const GRAB_IDLE_MS = 3000;  // nắm thanh mà không di chuyển lần nào thì tự nhả sau chừng này
+  const SNAP_HYST = 0.3;     // nấc: ngón tay phải vượt biên giữa hai nấc thêm chừng này (phần của một nấc) mới đổi nấc
+  const SETTLE_MS = 300;     // ngón tay đứng yên chừng này trên một nấc thì nấc đó là giá trị được giữ khi rút tay ra
   const RING = 2 * Math.PI * 14;
 
   // dashboard.js gắn các hàm này vào
@@ -110,16 +114,27 @@ window.HandCursor = (() => {
   // đúng một đoạn như thế (đi hết chiều dài thanh = đi hết thang giá trị).
   //   how = 'dwell': nắm bằng cách giữ yên. Nhả bằng cách dừng yên lần nữa, hạ tay, hoặc bấm ngón giữa.
   //   how = 'press': nắm bằng ngón giữa, nhả ngón giữa là xong.
-  let grab = null;  // {el, how, x0, y0, v0, moved, still:{x,y,t0}}
+  // Chốt: settled = giá trị lúc ngón tay đứng yên SETTLE_MS gần nhất. Nhả bình thường (dừng yên, ngón giữa) giữ giá
+  // trị hiện tại; nhả vì mất tay / hạ tay (cancel) thì trả về settled, vì lúc rút tay ngón trỏ còn đi thêm một đoạn
+  // trước khi tư thế kịp đổi (3 khung) hay tay ra khỏi khung.
+  let grab = null;  // {el, how, x0, y0, v0, moved, still:{x,y,t0}, settled}
 
   function startGrab(el, how, now) {
-    grab = { el, how, x0: px, y0: py, v0: Number(el.value), moved: how === 'press', still: { x: px, y: py, t0: now } };
+    grab = { el, how, x0: px, y0: py, v0: Number(el.value), moved: how === 'press', still: { x: px, y: py, t0: now },
+             settled: Number(el.value) };
     el.classList.add('hand-grab');
     flash();
   }
 
-  function endGrab(now = 0) {
+  function setValue(el, v) {
+    if (Number(el.value) === v) return;
+    el.value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function endGrab(now = 0, cancel = false) {
     if (!grab) return;
+    if (cancel) setValue(grab.el, grab.settled);
     grab.el.classList.remove('hand-grab');
     // Phải di chuyển ra khỏi chỗ này rồi mới nắm lại được (không nắm lại ngay khi vừa nhả)
     dwell = { el: grab.el, x: px, y: py, t0: now, fired: true };
@@ -133,17 +148,20 @@ window.HandCursor = (() => {
     const r = el.getBoundingClientRect();
     const min = Number(el.min), max = Number(el.max), step = Number(el.step) || 1;
     const raw = grab.v0 + (px - grab.x0) / r.width * (max - min);
-    const v = Math.min(max, Math.max(min, Math.round((raw - min) / step) * step + min));
-    if (Number(el.value) !== v) {
-      el.value = v;
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-    }
+    // độ trễ chuyển nấc: ngón tay rung quanh biên giữa hai nấc thì giá trị không nhảy qua lại
+    if (Math.abs(raw - Number(el.value)) <= step * (0.5 + SNAP_HYST)) return;
+    setValue(el, Math.min(max, Math.max(min, Math.round((raw - min) / step) * step + min)));
+  }
+
+  function settleStep(now) {  // theo dõi lúc ngón tay đứng yên: nấc đứng yên đủ SETTLE_MS là nấc được chốt
+    if (Math.hypot(px - grab.still.x, py - grab.still.y) > GRAB_STILL) grab.still = { x: px, y: py, t0: now };
+    if (now - grab.still.t0 >= SETTLE_MS) grab.settled = Number(grab.el.value);
   }
 
   function dwellGrabStep(now) {  // đang nắm bằng giữ yên: bám theo ngón tay, dừng yên thì nhả
     drag();
     if (!grab.moved && Math.hypot(px - grab.x0, py - grab.y0) > GRAB_MOVED) grab.moved = true;
-    if (Math.hypot(px - grab.still.x, py - grab.still.y) > GRAB_STILL) grab.still = { x: px, y: py, t0: now };
+    settleStep(now);
     // Đã di chuyển rồi dừng lại: nhả sau dwellMs. Chưa di chuyển lần nào: đợi lâu hơn (GRAB_IDLE_MS)
     const p = Math.min(1, (now - grab.still.t0) / (grab.moved ? cfg.dwellMs : GRAB_IDLE_MS));
     setRing(p);
@@ -172,17 +190,17 @@ window.HandCursor = (() => {
     const held = pressed.el;  // đang giữ: kéo theo phần tử đã bấm, dù con trỏ ra ngoài nó
     if (!held) return;
     const type = held.dataset.hand;
-    if (type === 'slider' && grab && grab.how === 'press') drag();
+    if (type === 'slider' && grab && grab.how === 'press') { drag(); settleStep(now); }
     else if (type === 'pad') hooks.padPoint(px, py);
   }
 
-  function release(now = 0) {
+  function release(now = 0, cancel = false) {
     if (!pressed) return;
     const el = pressed.el;
     pressed = null;
     if (!el) return;
     const type = el.dataset.hand;
-    if (type === 'slider' && grab && grab.how === 'press') endGrab(now);
+    if (type === 'slider' && grab && grab.how === 'press') endGrab(now, cancel);
     else if (type === 'pad') hooks.padRelease();
     else if (type === 'hold') hooks.holdEnd(el.id);
   }
@@ -219,9 +237,9 @@ window.HandCursor = (() => {
     const [ax, ay] = hooks.toScreen(msg.ax ?? msg.x, msg.ay ?? msg.y);
     px = clampX(ax);
     py = clampY(ay);
-    if (msg.pose !== 'point' && msg.pose !== 'click') {  // none hoặc idle
-      release(now);
-      endGrab(now);
+    if (msg.pose !== 'point' && msg.pose !== 'click') {  // none hoặc idle: tay rút ra / hạ xuống
+      release(now, true);
+      endGrab(now, true);
       setHover(null, now);
       resetDwell();
       cursorEl.hidden = true;

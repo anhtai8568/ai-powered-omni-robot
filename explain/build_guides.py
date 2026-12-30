@@ -182,7 +182,7 @@ def build_vi():
         "từng hình của bài báo) → **Phần 4** (các con số cần nhớ và câu hỏi tự kiểm tra).",
         "Mỗi hình đều được giải thích theo 3 bước: **Hình này là gì** → **Đọc từng bước** → "
         "**Rút ra điều gì**.",
-        "**Đánh số:** cả hai bản dùng mẫu tạp chí **Elsevier**: 8 mục (1, 2.1, 6.3…), Bảng 1–6 và Hình 1–6, "
+        "**Đánh số:** cả hai bản dùng mẫu tạp chí **Elsevier**: 8 mục (1, 2.1, 6.3…), Bảng 1–6 và Hình 1–7, "
         "giống nhau ở bản tiếng Việt và tiếng Anh.",
     ])
 
@@ -265,29 +265,29 @@ def build_vi():
     b.h2("2.3. Các kiểu biểu đồ trong bài")
     b.h3("a) Sơ đồ khối (Hình 1)")
     b.p("Không có trục, không có số liệu đo. Mỗi hộp là một khối chức năng, mũi tên là dữ liệu đi từ khối này sang khối kia.")
-    b.h3("b) Đồ thị theo thời gian (Hình 5a, 5b)")
+    b.h3("b) Đồ thị theo thời gian (Hình 6a, 6b)")
     b.p("Trục x là thời gian. Thường có **2 đường**: **giá trị đặt** (cái mình muốn, đường đứt) và **giá trị đo** "
         "(cái thực tế xảy ra, đường liền). **Hai đường càng trùng nhau thì bộ điều khiển càng tốt.**")
-    b.h3("c) Histogram – biểu đồ phân bố (Hình 4a, 6b)")
+    b.h3("c) Histogram – biểu đồ phân bố (Hình 5a, 7b)")
     b.p("Chia trục x thành nhiều **ô (bin)**, ví dụ 0–2 ms, 2–4 ms… Chiều cao mỗi cột = **có bao nhiêu mẫu rơi vào ô đó** "
         "(hoặc bao nhiêu phần trăm). Chỗ cột cao nhất là giá trị hay gặp nhất. Phần “đuôi” kéo dài sang phải là các "
         "trường hợp hiếm nhưng chậm.")
-    b.p("**Thang log** (Hình 4a): trên trục y, mỗi vạch lớn **gấp 10 lần** vạch dưới: 10⁻³ = 0,1 %, 10⁻² = 1 %, "
+    b.p("**Thang log** (Hình 5a): trên trục y, mỗi vạch lớn **gấp 10 lần** vạch dưới: 10⁻³ = 0,1 %, 10⁻² = 1 %, "
         "10⁻¹ = 10 %. Dùng thang log để nhìn thấy cả cột rất cao (60 %) lẫn cột rất thấp (0,1 %) trên cùng một hình.")
-    b.h3("d) Biểu đồ hộp – box plot (Hình 5d, 6a)")
+    b.h3("d) Biểu đồ hộp – box plot (Hình 6d, 7a)")
     b.p("Tóm tắt cả một nhóm số liệu bằng một hình hộp:")
     b.bullets([
         "**Vạch ngang trong hộp** = trung vị.",
         "**Đáy và nắp hộp** = phân vị 25 và 75. Một nửa số mẫu nằm trong hộp. Hộp càng cao thì số liệu càng phân tán.",
-        "**Râu** (đường kẻ trên và dưới) = khoảng mà hầu hết mẫu nằm trong. Trong Hình 5d râu là phân vị 5 → 95.",
-        "**Hình thoi** (Hình 5d) = giá trị trung bình.",
+        "**Râu** (đường kẻ trên và dưới) = khoảng mà hầu hết mẫu nằm trong. Trong Hình 6d râu là phân vị 5 → 95.",
+        "**Hình thoi** (Hình 6d) = giá trị trung bình.",
     ])
-    b.h3("e) Biểu đồ điểm có đường y = x (Hình 3)")
+    b.h3("e) Biểu đồ điểm có đường y = x (Hình 4)")
     b.p("Mỗi chấm là một lần thử. Đường chéo **y = x** là nơi hai đại lượng bằng nhau. Chấm **nằm trên** đường "
         "→ giá trị trục y lớn hơn; chấm **nằm dưới** → giá trị trục y nhỏ hơn.")
-    b.h3("f) Biểu đồ cột đôi (Hình 4b)")
+    b.h3("f) Biểu đồ cột đôi (Hình 5b)")
     b.p("Mỗi nhóm có 2 cột cạnh nhau để so sánh trực tiếp: **lệnh** và **kết quả đo**. Hai cột cao bằng nhau là tốt.")
-    b.h3("g) Đường thẳng y = a + b·x (Hình 5c)")
+    b.h3("g) Đường thẳng y = a + b·x (Hình 6c)")
     b.p("**a** = chỗ đường cắt trục đứng (giá trị khi x = 0). **b** = độ dốc (x tăng 1 thì y tăng bao nhiêu).")
 
     # ---------------- Part 3
@@ -425,7 +425,7 @@ def build_vi():
         "**(1) Động học ngược:** từ lệnh (vₓ, v_y, ω) nhân với ma trận 4×3 ra tốc độ 4 bánh. Nếu có bánh vượt quá 1,0 thì "
         "**chia cả 4 bánh cho cùng một số**, để robot vẫn đi **đúng hướng**, chỉ chậm lại. (Nếu cắt từng bánh riêng thì hướng đi bị méo.)",
         "**(2) Động học thuận:** làm ngược lại, từ tốc độ **đo được** của 4 bánh tính ra robot đang thực sự đi thế nào. "
-        "Ma trận rất đơn giản: lấy chuyển vị rồi chia 4. Công thức này dùng để tạo **Bảng 5** và **Hình 4b**.",
+        "Ma trận rất đơn giản: lấy chuyển vị rồi chia 4. Công thức này dùng để tạo **Bảng 5** và **Hình 5b**.",
         "Encoder: **8112 xung mỗi vòng bánh**; phần cứng PCNT của ESP32 đếm xung, có lọc nhiễu 12,5 µs.",
     ])
 
@@ -443,10 +443,14 @@ def build_vi():
         "**Bộ lọc One-Euro:** tay đứng yên → lọc mạnh (con trỏ đỡ rung); tay di chuyển nhanh → lọc nhẹ (con trỏ không bị trễ).",
         "**Các tư thế tay UI:** chỉ ngón trỏ = di chuyển con trỏ (giữ yên 0,8 s = bấm); ngón trỏ + ngón giữa = bấm/kéo.",
         "**Neo điểm bấm (công thức 4):** khi giơ ngón giữa lên để bấm, đầu ngón trỏ có thể bị kéo lệch. Hệ thống lấy vị trí "
-        "**0,2 s trước đó** làm điểm bấm. (Kết quả trên tay thật: cách này **không giúp được**, xem Hình 3.)",
+        "**0,2 s trước đó** làm điểm bấm. (Kết quả trên tay thật: cách này **không giúp được**, xem Hình 4.)",
         "**Ánh xạ gần mép khung:** khi tay sát mép ảnh, AI mất dấu tay. Vì vậy ở vùng giữa con trỏ đi đúng theo ngón tay, "
         "càng ra gần mép con trỏ càng đi **nhanh hơn ngón tay** (tối đa 1,35 lần), để chạm mép màn hình khi ngón tay còn cách "
         "mép ảnh 6 %. Bản đầu tiên tăng đột ngột (1,67 lần) làm con trỏ “chạy trước” ngón tay, nên đã được thay.",
+        "**Thanh trượt theo nấc:** thanh tốc độ đổi theo nấc 10 %; ngón tay phải vượt biên giữa hai nấc thêm 0,3 nấc thì giá "
+        "trị mới đổi, nên tay rung gần biên không làm nhảy nấc. Nếu mất tay hoặc hạ tay khi đang nắm thanh, thanh **trở về "
+        "nấc mà ngón tay đã dừng yên 0,3 s**, vì lúc rút tay đầu ngón trỏ còn trượt thêm vài khung hình. Phần này được thêm "
+        "sau các lần chạy có log.",
     ])
     b.h3("5.4. Điều khiển tốc độ từng bánh — công thức (5) và Bảng 3")
     b.p("Mỗi 10 ms, mỗi bánh tính PWM theo **3 phần cộng lại**:")
@@ -467,7 +471,7 @@ def build_vi():
     b.p("**Cách đọc:** bánh FR “cứng” nhất: cần tới 14,8 % PWM mới bắt đầu quay, gấp 2,7 lần bánh RL (5,5 %). Nhờ mỗi bánh "
         "có a, b riêng nên dù 4 bánh khác nhau, sai số vẫn đều quanh 2–2,6 %.")
 
-    b.h2("Mục 6.1. Thiết lập thí nghiệm — Bảng 4")
+    b.h2("Mục 6.1. Thiết lập thí nghiệm — Bảng 4 và Hình 3")
     b.table(["Lần chạy", "Số dòng log", "Thời gian (s)", "RTT: trung vị / P95 / max (ms)"], [
         ["Thủ công (v1)", "3240", "1512", "7,8 / 22,5 / 97"],
         ["Cử chỉ (v1)", "4820", "247", "8,1 / 26,1 / 101"],
@@ -479,11 +483,15 @@ def build_vi():
         "dưới 16–26 ms; nhưng có **một lần tệ nhất 909 ms** ở lần chạy v2. Giá trị này lớn hơn watchdog 300 ms, nên lúc đó "
         "robot đã tự dừng: cơ chế an toàn hoạt động đúng.")
     b.p("Lần chạy thủ công dài hơn nhiều (1512 s) nhưng ít dòng hơn, vì log chủ yếu ghi khi đang lái.")
+    b.fig("fig_robot.jpg", "Hình 3 trong bài – robot mẫu nhìn từ trên xuống.", width=8)
+    b.p("**Hình 3** là ảnh robot thật: bốn bánh omni bố trí chữ X (động cơ GM25-370 có encoder), hai mạch L298N màu đỏ ở "
+        "giữa, ESP32 DevKit V1 bên phải và nút dừng dạng nấm trên đường nguồn pin bên trái. Hình này không có số liệu, "
+        "chỉ để người đọc thấy phần cứng được mô tả ở Mục 3 và Mục 6.1.")
 
-    b.h2("Mục 6.2. Thị giác máy và kết quả âm của con trỏ — Hình 3")
+    b.h2("Mục 6.2. Thị giác máy và kết quả âm của con trỏ — Hình 4")
     b.p("**Tốc độ:** đo 359 khung liên tiếp, không có tay: **29,9 fps**, AI mất trung bình **18,5 ms** mỗi khung "
         "(P95 = 27,1 ms). Khi để driver chỉ giữ 1 bộ đệm thay vì 2, tốc độ tụt từ 28,9 xuống còn 14,5 fps.")
-    b.p("**Kiểm thử:** 55 bài kiểm tra tự động với tay giả lập + 49 bài kiểm tra con trỏ trong trình duyệt. Tất cả đều đạt.")
+    b.p("**Kiểm thử:** 55 bài kiểm tra tự động với tay giả lập + 63 bài kiểm tra con trỏ trong trình duyệt. Tất cả đều đạt.")
     b.p("**Độ ổn định cử chỉ:** khoảng 94 % các đoạn cử chỉ kéo dài trên 0,3 s. Chỉ khoảng 6 % là đoạn rất ngắn, "
         "có thể là nhận nhầm, nhưng bài không kiểm chứng điều này.")
     b.p("**Kết quả âm:** trên tay **giả lập**, bộ lọc giảm rung 65,5 % và neo điểm bấm giảm độ lệch 83,6 %. Trên tay **thật** thì không như vậy:")
@@ -491,7 +499,7 @@ def build_vi():
         "Rung: tay đứng yên 8 giây, đầu ngón thô dao động 2,26 px, con trỏ sau lọc 2,14 px, **chỉ giảm 5 %**.",
         "Bấm: đầu ngón chỉ dịch **1,65 px** khi giơ ngón giữa (giả lập giả định 29,2 px). Vậy là gần như không có gì để sửa.",
     ])
-    b.fig("fig_real_vi.png", "Hình 3 trong bài – tay thật, 12 lần bấm.", width=9.5)
+    b.fig("fig_real_vi.png", "Hình 4 trong bài – tay thật, 12 lần bấm.", width=9.5)
     b.h3("Hình này là gì?")
     b.p("Biểu đồ điểm. Mỗi chấm xanh là **một lần bấm thử** (tổng 12 lần).")
     b.h3("Đọc từng bước")
@@ -507,9 +515,9 @@ def build_vi():
         "khi ngón tay vẫn đang trôi nhẹ. Bài báo ghi rõ đây là **kết quả âm** (negative result). Viết vậy là trung thực "
         "và được đánh giá cao, nhưng chỉ có 12 lần bấm từ 1 người nên mới mang tính tham khảo.")
 
-    b.h2("Mục 6.3. Độ trễ đường truyền — Hình 4 và Bảng 5")
-    b.fig("fig_rtt_odo_vi.png", "Hình 4 trong bài – (a) phân bố RTT; (b) lệnh so với vận tốc tính từ encoder.")
-    b.h3("Hình 4a – Histogram độ trễ khứ hồi UDP")
+    b.h2("Mục 6.3. Độ trễ đường truyền — Hình 5 và Bảng 5")
+    b.fig("fig_rtt_odo_vi.png", "Hình 5 trong bài – (a) phân bố RTT; (b) lệnh so với vận tốc tính từ encoder.")
+    b.h3("Hình 5a – Histogram độ trễ khứ hồi UDP")
     b.nsteps([
         "**Trục ngang:** RTT tính bằng ms, từ 0 đến 60. Mọi gói chậm hơn 60 ms được dồn vào **cột cuối cùng** ở mốc 60.",
         "**Trục đứng (thang log):** tỉ lệ gói tin. 10⁻¹ = 10 %, 10⁻² = 1 %, 10⁻³ = 0,1 %.",
@@ -521,7 +529,7 @@ def build_vi():
     ])
     b.p("**Rút ra:** mạng Wi-Fi riêng của robot **rất nhanh** (vài ms) và hiếm khi chậm. **Mạng không phải điểm nghẽn.** "
         "Lưu ý: RTT chỉ đo phần mạng, chưa tính thời gian camera, AI và bộ lọc cử chỉ.")
-    b.h3("Hình 4b – Lệnh so với vận tốc tính từ encoder")
+    b.h3("Hình 5b – Lệnh so với vận tốc tính từ encoder")
     b.nsteps([
         "**Trục ngang:** 6 chuyển động cơ bản (tới, lùi, trái, phải, xoay trái, xoay phải).",
         "**Trục đứng:** độ lớn vận tốc, đơn vị chuẩn hóa (1,0 = tối đa).",
@@ -530,7 +538,7 @@ def build_vi():
     ])
     b.p("**Rút ra:** robot đi đúng lệnh. Lưu ý: số liệu tính từ **encoder bánh**, nên nếu bánh trượt trên sàn thì không "
         "thấy được. Đây **không phải** sai số vị trí thật đo bằng camera ngoài.")
-    b.h3("Bảng 5 – số chi tiết cho Hình 4b")
+    b.h3("Bảng 5 – số chi tiết cho Hình 5b")
     b.table(["Chuyển động", "Lệnh (vₓ, v_y, ω)", "Từ encoder", "Sai số trục chính", "Trục khác lớn nhất"], [
         ["Tới", "(+0,472; 0; 0)", "(+0,474; +0,001; +0,002)", "+0,6 %", "0,002"],
         ["Lùi", "(−0,510; 0; 0)", "(−0,510; −0,001; −0,001)", "−0,1 %", "0,001"],
@@ -546,9 +554,9 @@ def build_vi():
         "257–260 ms** (trung vị). Phần lớn thời gian này là do **cố ý giới hạn gia tốc**. Con số này chưa tính 4 khung "
         "(≈133 ms) cần để xác nhận cử chỉ.")
 
-    b.h2("Mục 6.4. Bám tốc độ bánh — Hình 5")
-    b.fig("fig_wheel_vi.png", "Hình 5 trong bài – điều khiển tốc độ bánh ở lần chạy hai tay.")
-    b.h3("Hình 5a, 5b – tốc độ theo thời gian của bánh FL và FR")
+    b.h2("Mục 6.4. Bám tốc độ bánh — Hình 6")
+    b.fig("fig_wheel_vi.png", "Hình 6 trong bài – điều khiển tốc độ bánh ở lần chạy hai tay.")
+    b.h3("Hình 6a, 6b – tốc độ theo thời gian của bánh FL và FR")
     b.nsteps([
         "**Trục ngang:** thời gian 0–50 giây. **Trục đứng:** tốc độ bánh (1,0 = 4300 xung/s = tối đa; số âm = quay ngược).",
         "**Đường đen đứt** = giá trị đặt (bộ điều khiển muốn). **Đường màu liền** = giá trị đo (thực tế).",
@@ -556,7 +564,7 @@ def build_vi():
         "Ở mỗi lần đổi lệnh, đường màu **trễ một chút** sau đường đứt và có vài gợn nhỏ. Đó là quán tính của động cơ.",
         "Khoảng giây 28–35 có vài **gai đứt ngắn** mà đường màu không theo kịp hết: lệnh quá ngắn, bánh chưa kịp tăng tốc.",
     ])
-    b.h3("Hình 5c – đường feedforward của 4 bánh")
+    b.h3("Hình 6c – đường feedforward của 4 bánh")
     b.nsteps([
         "**Trục ngang:** tốc độ muốn đạt |r|. **Trục đứng:** PWM cần cấp (0–1).",
         "**Chỗ đường cắt trục đứng** (|r| = 0) = **a** = PWM tối thiểu để bánh bắt đầu quay. Đường đỏ (FR) cắt ở 0,148; ba đường còn lại cắt ở khoảng 0,06–0,08.",
@@ -564,7 +572,7 @@ def build_vi():
     ])
     b.p("**Rút ra:** bánh FR khó quay hơn hẳn: ma sát lớn hơn hoặc động cơ yếu hơn. Nếu dùng chung một đường cho cả 4 bánh, FR "
         "sẽ luôn chậm hơn và robot sẽ đi lệch. Mỗi bánh cần đường riêng.")
-    b.h3("Hình 5d – box plot sai số bám")
+    b.h3("Hình 6d – box plot sai số bám")
     b.nsteps([
         "**Trục đứng:** |sai số| tính theo phần của tốc độ tối đa. 0,02 = 2 %. Chỉ tính khi lệnh đã ổn định ít nhất 0,3 s.",
         "**Vạch đen trong hộp** (trung vị) khoảng 0,017–0,019, tức là một nửa thời gian sai số dưới khoảng 1,8 %.",
@@ -577,7 +585,7 @@ def build_vi():
     b.p("Sai số **trung bình đạt mục tiêu < 5 %**, nhưng **phần đuôi (P95) thì không** ở lần chạy v2. Bài báo cũng thừa nhận "
         "chưa so sánh với PID thường hay điều khiển vòng hở, nên **chưa chứng minh được bộ điều khiển này tốt hơn** các cách đó.")
 
-    b.h2("Mục 6.5. Phiên thứ hai: có tay thật, độ trễ đầu-cuối, con trỏ ở mép — Bảng 6 và Hình 6")
+    b.h2("Mục 6.5. Phiên thứ hai: có tay thật, độ trễ đầu-cuối, con trỏ ở mép — Bảng 6 và Hình 7")
     b.p("Sau các lần chạy trên, có thêm **4 phiên A, B, C, D**, mỗi khung camera được ghi một dòng log. A, B dùng camera "
         "640×480 và con trỏ đi 1:1 theo ngón tay. C, D dùng 1280×720 và con trỏ được “kéo giãn” ở mép (C: kiểu gấp khúc, "
         "D: kiểu mượt). A, B có kết nối robot; C, D chỉ thử con trỏ.")
@@ -590,8 +598,8 @@ def build_vi():
     b.p("**Cách đọc:** so sánh theo cột. Không có tay thì AI mất khoảng 28–31 ms; **có tay thì 43–56 ms**, gần gấp đôi. "
         "fps cả phiên chỉ 18–25,5, thấp hơn 29,9 fps ở mục 6.2, vì server còn phải mã hóa và truyền ảnh lên web. Bốn phiên "
         "khác nhau về thao tác và thời gian, nên **không phải so sánh có kiểm soát**.")
-    b.fig("fig_sess2_vi.png", "Hình 6 trong bài – (a) thời gian AI theo phiên và số tay; (b) độ trễ đầu-cuối phiên A.")
-    b.h3("Hình 6a – box plot thời gian suy luận AI")
+    b.fig("fig_sess2_vi.png", "Hình 7 trong bài – (a) thời gian AI theo phiên và số tay; (b) độ trễ đầu-cuối phiên A.")
+    b.h3("Hình 7a – box plot thời gian suy luận AI")
     b.nsteps([
         "**Trục ngang:** 4 phiên, mỗi phiên có **3 hộp**: xanh dương = không tay, cam = 1 tay, xanh lá = 2 tay.",
         "**Trục đứng:** thời gian AI xử lý một khung (ms). Vạch cam trong hộp là trung vị.",
@@ -600,7 +608,7 @@ def build_vi():
         "Phiên C có hộp cam **cao và rộng nhất** (râu lên tới khoảng 88 ms): biến động lớn.",
         "Tăng độ phân giải lên 1280×720 (C, D) **không làm thay đổi** thời gian khi không có tay, vì AI vẫn chạy trên ảnh thu nhỏ rộng 640 px.",
     ])
-    b.h3("Hình 6b – histogram độ trễ đầu-cuối (phiên A)")
+    b.h3("Hình 7b – histogram độ trễ đầu-cuối (phiên A)")
     b.nsteps([
         "**Trục ngang:** thời gian từ **khung camera xác nhận cử chỉ** đến khi **bánh đạt 50 % tốc độ mới** (ms).",
         "**Trục đứng:** số lần cử chỉ rơi vào mỗi ô. Tổng cộng 15 lần.",
@@ -637,14 +645,14 @@ def build_vi():
     b.table(["#", "Con số", "Ở đâu", "Nói gì"], [
         ["1", "13.080 chu kỳ, 2026 s", "Bảng 4", "Lượng dữ liệu thật dùng để đánh giá"],
         ["2", "29,9 fps; 18,5 ms", "Mục 6.2", "Camera + AI khi không có tay"],
-        ["3", "18–25,5 fps; 45–56 ms", "Bảng 6, Hình 6a", "Khi có tay thật, chạy cả hệ thống"],
-        ["4", "RTT 6,6–8,1 ms (trung vị)", "Bảng 4, Hình 4a", "Mạng rất nhanh"],
+        ["3", "18–25,5 fps; 45–56 ms", "Bảng 6, Hình 7a", "Khi có tay thật, chạy cả hệ thống"],
+        ["4", "RTT 6,6–8,1 ms (trung vị)", "Bảng 4, Hình 5a", "Mạng rất nhanh"],
         ["5", "909 ms (max)", "Bảng 4", "Một lần mất kết nối, watchdog đã dừng robot"],
-        ["6", "1,5–3,2 % (trung bình)", "Bảng 3, Hình 5d", "Sai số tốc độ bánh"],
-        ["7", "P95 6,1–7,4 % (v2)", "Hình 5d", "Phần đuôi vượt mốc 5 %"],
-        ["8", "≤ 0,6 % tịnh tiến; 2,5 % xoay", "Bảng 5, Hình 4b", "Robot đi đúng lệnh"],
-        ["9", "427 ms", "Hình 6b", "Trễ đầu-cuối, phần cần cải thiện"],
-        ["10", "−5 % rung; 11/12 lần bấm tệ hơn", "Hình 3", "Kết quả âm về con trỏ"],
+        ["6", "1,5–3,2 % (trung bình)", "Bảng 3, Hình 6d", "Sai số tốc độ bánh"],
+        ["7", "P95 6,1–7,4 % (v2)", "Hình 6d", "Phần đuôi vượt mốc 5 %"],
+        ["8", "≤ 0,6 % tịnh tiến; 2,5 % xoay", "Bảng 5, Hình 5b", "Robot đi đúng lệnh"],
+        ["9", "427 ms", "Hình 7b", "Trễ đầu-cuối, phần cần cải thiện"],
+        ["10", "−5 % rung; 11/12 lần bấm tệ hơn", "Hình 4", "Kết quả âm về con trỏ"],
     ], widths=[0.8, 4.6, 3.6, 7.6])
     b.h2("Câu hỏi tự kiểm tra (có thể bị hỏi khi bảo vệ)")
     qa = [
@@ -658,12 +666,12 @@ def build_vi():
          "Chưa. Kịch bản ở Mục 3 là động lực thiết kế; thí nghiệm làm trên sàn phòng thí nghiệm. Bài nói rõ điều này ở Mục 3 và Mục 7."),
         ("Vì sao báo trung vị RTT mà không báo trung bình?",
          "Vì có vài giá trị rất lớn (909 ms) kéo trung bình lên. Trung vị cho biết trường hợp điển hình, còn P95/max cho biết trường hợp xấu."),
-        ("Trong Hình 3, chấm nằm trên đường y = x nghĩa là gì?",
+        ("Trong Hình 4, chấm nằm trên đường y = x nghĩa là gì?",
          "Điểm bấm có neo dịch nhiều hơn đầu ngón thô, tức là neo làm tệ hơn. 11/12 chấm như vậy."),
         ("Vì sao FR cần PWM cao nhất?",
-         "Vùng chết lớn nhất (a = 0,148) và độ dốc lớn nhất (b = 0,594), nhìn thấy ở đường đỏ trong Hình 5c."),
+         "Vùng chết lớn nhất (a = 0,148) và độ dốc lớn nhất (b = 0,594), nhìn thấy ở đường đỏ trong Hình 6c."),
         ("Sai số bánh có đạt mục tiêu 5 % không?",
-         "Trung bình thì đạt (1,5–3,2 %). P95 ở lần chạy v2 thì không (6,1–7,4 %), như râu vượt đường đỏ trong Hình 5d."),
+         "Trung bình thì đạt (1,5–3,2 %). P95 ở lần chạy v2 thì không (6,1–7,4 %), như râu vượt đường đỏ trong Hình 6d."),
         ("Bảng 5 có phải là sai số vị trí thật của robot không?",
          "Không. Nó tính từ encoder bánh, nên không thấy trượt bánh. Muốn có sai số thật cần camera ngoài hoặc cảm biến khác."),
         ("Vì sao độ trễ 427 ms lớn hơn 257–260 ms?",
@@ -770,28 +778,28 @@ def build_en():
     b.h2("2.3. The chart types in the paper")
     b.h3("a) Block diagram (Figure 1)")
     b.p("No axes and no measured numbers. Each box is a part of the system; each arrow shows data moving from one part to another.")
-    b.h3("b) Time plot (Figure 5a, 5b)")
+    b.h3("b) Time plot (Figure 6a, 6b)")
     b.p("The x axis is time. There are usually **2 lines**: the **set-point** (what we want, dashed) and the **measured** "
         "value (what really happens, solid). **The closer the two lines, the better the controller.**")
-    b.h3("c) Histogram (Figure 4a, 6b)")
+    b.h3("c) Histogram (Figure 5a, 7b)")
     b.p("The x axis is cut into **bins**, for example 0–2 ms, 2–4 ms… The height of each bar = **how many samples fall "
         "in that bin** (or what share). The tallest bar is the most common value. The long “tail” on the right shows rare, slow cases.")
-    b.p("**Log scale** (Figure 4a): on the y axis, each big step is **10 times** the one below: 10⁻³ = 0.1 %, 10⁻² = 1 %, "
+    b.p("**Log scale** (Figure 5a): on the y axis, each big step is **10 times** the one below: 10⁻³ = 0.1 %, 10⁻² = 1 %, "
         "10⁻¹ = 10 %. It lets us see a very tall bar (60 %) and a very small one (0.1 %) in the same picture.")
-    b.h3("d) Box plot (Figure 5d, 6a)")
+    b.h3("d) Box plot (Figure 6d, 7a)")
     b.p("One box sums up a whole group of numbers:")
     b.bullets([
         "**Line inside the box** = median.",
         "**Bottom and top of the box** = 25th and 75th percentile. Half of all samples are inside the box. A taller box means more spread.",
-        "**Whiskers** (the lines above and below) = the range where most samples are. In Figure 5d they go from P5 to P95.",
-        "**Diamond** (Figure 5d) = mean.",
+        "**Whiskers** (the lines above and below) = the range where most samples are. In Figure 6d they go from P5 to P95.",
+        "**Diamond** (Figure 6d) = mean.",
     ])
-    b.h3("e) Scatter plot with a y = x line (Figure 3)")
+    b.h3("e) Scatter plot with a y = x line (Figure 4)")
     b.p("Each dot is one trial. The diagonal **y = x** line is where both values are equal. A dot **above** the line → "
         "the y value is bigger; a dot **below** → the y value is smaller.")
-    b.h3("f) Paired bar chart (Figure 4b)")
+    b.h3("f) Paired bar chart (Figure 5b)")
     b.p("Each group has 2 bars side by side: **command** and **measured result**. Equal height is good.")
-    b.h3("g) Straight line y = a + b·x (Figure 5c)")
+    b.h3("g) Straight line y = a + b·x (Figure 6c)")
     b.p("**a** = where the line meets the vertical axis (the value at x = 0). **b** = the slope (how much y grows when x grows by 1).")
 
     b.pagebreak()
@@ -930,7 +938,7 @@ def build_en():
         "wheel would go above 1.0, **all 4 wheels are divided by the same number**. The robot keeps the **same direction** "
         "and just goes slower. (Cutting each wheel on its own would bend the path.)",
         "**(2) Forward kinematics:** the reverse. From the **measured** wheel speeds, work out how the robot is really moving. "
-        "The matrix is simple: the transpose divided by 4. This gives **Table 5** and **Figure 4b**.",
+        "The matrix is simple: the transpose divided by 4. This gives **Table 5** and **Figure 5b**.",
         "Encoder: **8112 counts per wheel turn**. The ESP32's PCNT hardware counts the pulses, with a 12.5 µs noise filter.",
     ])
 
@@ -950,11 +958,15 @@ def build_en():
         "**One-Euro filter:** hand still → strong smoothing (less shaking); hand moving fast → light smoothing (no lag).",
         "**UI hand poses:** index only = move the cursor (hold still 0.8 s = click); index + middle = click or drag.",
         "**Click anchor (equation 4):** raising the middle finger may pull the index fingertip away. So the system uses the "
-        "position from **0.2 s earlier** as the click point. (On a real hand this **did not help**; see Figure 3.)",
+        "position from **0.2 s earlier** as the click point. (On a real hand this **did not help**; see Figure 4.)",
         "**Mapping near the frame edge:** when the hand is close to the image border, the AI loses it. So in the middle the "
         "cursor follows the finger exactly, and near the edge the cursor moves **faster than the finger** (up to 1.35×). "
         "It reaches the screen edge while the finger is still 6 % away from the image border. A first version jumped to "
         "1.67× suddenly and made the cursor “run ahead”, so it was replaced.",
+        "**Slider in steps:** the speed slider moves in 10 % steps; the finger must pass the boundary between two steps by a "
+        "further 0.3 step before the value changes, so a shaking finger near a boundary does not jump. If the hand is lost or "
+        "lowered while the slider is held, it **goes back to the step where the finger rested for 0.3 s**, because the "
+        "fingertip keeps sliding for a few frames while the hand is pulled away. This was added after the logged runs.",
     ])
     b.h3("5.4. Speed control for each wheel — equation (5) and Table 3")
     b.p("Every 10 ms, each wheel's PWM is the **sum of 3 parts**:")
@@ -975,7 +987,7 @@ def build_en():
     b.p("**How to read it:** FR is the “stiffest” wheel. It needs 14.8 % PWM just to start, 2.7 times more than RL (5.5 %). "
         "Because each wheel has its own a and b, the errors stay similar (about 2–2.6 %) even though the wheels are different.")
 
-    b.h2("Section 6.1. Experimental setup — Table 4")
+    b.h2("Section 6.1. Experimental setup — Table 4 and Figure 3")
     b.table(["Run", "Log rows", "Time (s)", "RTT: median / P95 / max (ms)"], [
         ["Manual (v1)", "3240", "1512", "7.8 / 22.5 / 97"],
         ["Gesture (v1)", "4820", "247", "8.1 / 26.1 / 101"],
@@ -987,11 +999,15 @@ def build_en():
         "95 % of packets are under 16–26 ms; but there is **one worst case of 909 ms** in the v2 run. That is longer than the "
         "300 ms watchdog, so the robot stopped by itself at that moment. The safety system worked.")
     b.p("The manual run is much longer (1512 s) but has fewer rows, because the log is written mostly while driving.")
+    b.fig("fig_robot.jpg", "Figure 3 in the paper – the prototype robot seen from above.", width=8)
+    b.p("**Figure 3** is a photo of the real robot: four omni wheels in an X shape (GM25-370 motors with encoders), the two "
+        "red L298N drivers in the middle, the ESP32 DevKit V1 on the right and the mushroom-head stop switch on the battery "
+        "line on the left. It has no data; it only shows the hardware described in Sections 3 and 6.1.")
 
-    b.h2("Section 6.2. Vision and the cursor negative result — Figure 3")
+    b.h2("Section 6.2. Vision and the cursor negative result — Figure 4")
     b.p("**Speed:** over 359 frames in a row with no hand: **29.9 fps**, AI takes **18.5 ms** per frame on average (P95 = 27.1 ms). "
         "With only 1 driver buffer instead of 2, the speed fell from 28.9 to 14.5 fps.")
-    b.p("**Tests:** 55 automatic checks with simulated hands + 49 cursor checks in a browser. All passed.")
+    b.p("**Tests:** 55 automatic checks with simulated hands + 63 cursor checks in a browser. All passed.")
     b.p("**Gesture stability:** about 94 % of gesture segments lasted more than 0.3 s. Only about 6 % were very short "
         "(maybe wrong detections, but this was not checked).")
     b.p("**Negative result:** on a **simulated** hand, the filter cut shaking by 65.5 % and the anchor cut the click shift by "
@@ -1000,7 +1016,7 @@ def build_en():
         "Shaking: hand still for 8 s, raw fingertip moved 2.26 px, filtered cursor 2.14 px, **only 5 % less**.",
         "Clicking: the fingertip moved only **1.65 px** when raising the middle finger (the simulation assumed 29.2 px). So there was almost nothing to fix.",
     ])
-    b.fig("fig_real_en.png", "Figure 3 in the paper – real hand, 12 clicks.", width=9.5)
+    b.fig("fig_real_en.png", "Figure 4 in the paper – real hand, 12 clicks.", width=9.5)
     b.h3("What is it?")
     b.p("A scatter plot. Each green dot is **one click trial** (12 in total).")
     b.h3("Read it step by step")
@@ -1016,9 +1032,9 @@ def build_en():
         "the finger was still drifting a little. The paper calls this a **negative result**. That is honest and good science, "
         "but with only 12 clicks from 1 person it is only an early sign.")
 
-    b.h2("Section 6.3. Link latency — Figure 4 and Table 5")
-    b.fig("fig_rtt_odo_en.png", "Figure 4 in the paper – (a) RTT distribution; (b) command vs. encoder-based velocity.")
-    b.h3("Figure 4a – histogram of UDP round-trip time")
+    b.h2("Section 6.3. Link latency — Figure 5 and Table 5")
+    b.fig("fig_rtt_odo_en.png", "Figure 5 in the paper – (a) RTT distribution; (b) command vs. encoder-based velocity.")
+    b.h3("Figure 5a – histogram of UDP round-trip time")
     b.nsteps([
         "**Horizontal axis:** RTT in ms, from 0 to 60. Every packet slower than 60 ms is put in the **last bar** at 60.",
         "**Vertical axis (log scale):** share of packets. 10⁻¹ = 10 %, 10⁻² = 1 %, 10⁻³ = 0.1 %.",
@@ -1030,7 +1046,7 @@ def build_en():
     ])
     b.p("**What it tells us:** the robot's own Wi-Fi is **very fast** (a few ms) and rarely slow. **The network is not the "
         "bottleneck.** Note: RTT is only the network part. It does not include camera, AI or gesture filtering time.")
-    b.h3("Figure 4b – command vs. velocity from the encoders")
+    b.h3("Figure 5b – command vs. velocity from the encoders")
     b.nsteps([
         "**Horizontal axis:** 6 basic motions (forward, backward, left, right, rotate left, rotate right).",
         "**Vertical axis:** speed size in normalized units (1.0 = top speed).",
@@ -1039,7 +1055,7 @@ def build_en():
     ])
     b.p("**What it tells us:** the robot does what it is told. Note: these numbers come from the **wheel encoders**, so wheel "
         "slip on the floor is not seen. This is **not** a true position error measured by an outside camera.")
-    b.h3("Table 5 – detailed numbers for Figure 4b")
+    b.h3("Table 5 – detailed numbers for Figure 5b")
     b.table(["Motion", "Command (vₓ, v_y, ω)", "From encoders", "Main-axis error", "Max other axis"], [
         ["Forward", "(+0.472, 0, 0)", "(+0.474, +0.001, +0.002)", "+0.6 %", "0.002"],
         ["Backward", "(−0.510, 0, 0)", "(−0.510, −0.001, −0.001)", "−0.1 %", "0.001"],
@@ -1055,9 +1071,9 @@ def build_en():
         "**about 257–260 ms** (median). Most of this time comes from the **deliberate acceleration limit**. It does not "
         "include the 4 frames (≈133 ms) needed to confirm the gesture.")
 
-    b.h2("Section 6.4. Wheel tracking — Figure 5")
-    b.fig("fig_wheel_en.png", "Figure 5 in the paper – wheel speed control in the two-hand run.")
-    b.h3("Figure 5a, 5b – speed over time for wheels FL and FR")
+    b.h2("Section 6.4. Wheel tracking — Figure 6")
+    b.fig("fig_wheel_en.png", "Figure 6 in the paper – wheel speed control in the two-hand run.")
+    b.h3("Figure 6a, 6b – speed over time for wheels FL and FR")
     b.nsteps([
         "**Horizontal axis:** time, 0–50 seconds. **Vertical axis:** wheel speed (1.0 = 4300 counts/s = top speed; negative = spinning backward).",
         "**Black dashed line** = set-point (what the controller wants). **Colored solid line** = measured (what really happens).",
@@ -1065,7 +1081,7 @@ def build_en():
         "At each change, the colored line comes **a little late** after the dashed line, with a few small wiggles. That is motor inertia.",
         "Around 28–35 s there are a few **short dashed spikes** that the colored line does not fully follow: the command was too short for the wheel to speed up.",
     ])
-    b.h3("Figure 5c – feed-forward lines of the 4 wheels")
+    b.h3("Figure 6c – feed-forward lines of the 4 wheels")
     b.nsteps([
         "**Horizontal axis:** wanted speed |r|. **Vertical axis:** PWM to apply (0–1).",
         "**Where a line meets the vertical axis** (|r| = 0) = **a** = smallest PWM that starts the wheel. Red (FR) meets it at 0.148; the other three at about 0.06–0.08.",
@@ -1073,7 +1089,7 @@ def build_en():
     ])
     b.p("**What it tells us:** the FR wheel is much harder to turn (more friction or a weaker motor). With one shared line "
         "for all 4 wheels, FR would always be slower and the robot would drift. Each wheel needs its own line.")
-    b.h3("Figure 5d – box plot of tracking error")
+    b.h3("Figure 6d – box plot of tracking error")
     b.nsteps([
         "**Vertical axis:** |error| as a share of top speed. 0.02 = 2 %. Only counted when the command has been steady for at least 0.3 s.",
         "**Black line in the box** (median) is about 0.017–0.019: half the time the error is under about 1.8 %.",
@@ -1086,7 +1102,7 @@ def build_en():
     b.p("The **mean error meets the < 5 % goal**, but **the tail (P95) does not** in the v2 run. The paper also admits it did "
         "not compare against a plain PID or open-loop control, so it **has not proved that this controller is better** than those.")
 
-    b.h2("Section 6.5. Second session: real hands, end-to-end delay, cursor at the edge — Table 6 and Figure 6")
+    b.h2("Section 6.5. Second session: real hands, end-to-end delay, cursor at the edge — Table 6 and Figure 7")
     b.p("After the runs above, **4 more sessions A, B, C, D** were logged, one row per camera frame. A and B used a 640×480 "
         "camera and a 1:1 cursor. C and D used 1280×720 and a cursor that is “stretched” near the edge (C: piecewise, "
         "D: smooth). A and B had the robot connected; C and D tested only the cursor.")
@@ -1099,8 +1115,8 @@ def build_en():
     b.p("**How to read it:** compare down each column. With no hand, AI takes about 28–31 ms; **with hands, 43–56 ms**, almost "
         "double. The whole-session fps is only 18–25.5, below the 29.9 fps of Section 6.2, because the server also encodes and "
         "streams video to the web page. The 4 sessions differ in what the user did and in length, so this is **not a controlled comparison**.")
-    b.fig("fig_sess2_en.png", "Figure 6 in the paper – (a) AI time per session and number of hands; (b) end-to-end delay in session A.")
-    b.h3("Figure 6a – box plot of AI inference time")
+    b.fig("fig_sess2_en.png", "Figure 7 in the paper – (a) AI time per session and number of hands; (b) end-to-end delay in session A.")
+    b.h3("Figure 7a – box plot of AI inference time")
     b.nsteps([
         "**Horizontal axis:** 4 sessions, each with **3 boxes**: blue = no hand, orange = 1 hand, green = 2 hands.",
         "**Vertical axis:** time for the AI to process one frame (ms). The orange line in each box is the median.",
@@ -1109,7 +1125,7 @@ def build_en():
         "Session C has the **tallest, widest** orange box (whisker up to about 88 ms): a lot of variation.",
         "Raising the resolution to 1280×720 (C, D) **did not change** the no-hand time, because the AI still runs on a 640-px-wide copy.",
     ])
-    b.h3("Figure 6b – histogram of end-to-end delay (session A)")
+    b.h3("Figure 7b – histogram of end-to-end delay (session A)")
     b.nsteps([
         "**Horizontal axis:** time from the **camera frame that confirmed a gesture** to the moment the **wheel reached 50 % of its new speed** (ms).",
         "**Vertical axis:** how many gestures fall in each bin. 15 in total.",
@@ -1168,12 +1184,12 @@ def build_en():
          "No. The scenario in Section 3 is the design motivation; the tests were on a lab floor. The paper says this in Sections 3 and 7."),
         ("Why report the median RTT and not the mean?",
          "A few very large values (909 ms) pull the mean up. The median shows the typical case; P95/max show the bad cases."),
-        ("In Figure 3, what does a dot above the y = x line mean?",
+        ("In Figure 4, what does a dot above the y = x line mean?",
          "The click point with the anchor moved more than the raw fingertip, so the anchor made it worse. 11 of 12 dots are like that."),
         ("Why does FR need the most PWM?",
-         "It has the largest dead zone (a = 0.148) and the steepest slope (b = 0.594). See the red line in Figure 5c."),
+         "It has the largest dead zone (a = 0.148) and the steepest slope (b = 0.594). See the red line in Figure 6c."),
         ("Does the wheel error meet the 5 % goal?",
-         "The mean does (1.5–3.2 %). The P95 in the v2 run does not (6.1–7.4 %): the whiskers in Figure 5d go above the red line."),
+         "The mean does (1.5–3.2 %). The P95 in the v2 run does not (6.1–7.4 %): the whiskers in Figure 6d go above the red line."),
         ("Is Table 5 the true position error of the robot?",
          "No. It comes from the wheel encoders, so wheel slip is not seen. A true error needs an outside camera or another sensor."),
         ("Why is the 427 ms delay bigger than 257–260 ms?",
